@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="shortcut icon"
+      href="z7261978769175_108d5527cec0b6aefde15fa3563faf5d.jpg"
+      type="image/x-icon"
+    />
+    <style>
+      body {
+        background-image: url("images.jpg");
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+      }
+      #myVideo {
+        display: none;
+        width: 640px;
+        height: 360px;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 1000;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+      }
+
+      #showVideo:checked + label + #myVideo {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="content">
+      <h1>Hoàn thành các mục sau đây để tiếp tục:</h1>
+      <form id="myForm">
+        <label for="name">Họ và Tên:</label>
+        <input
+          list="names"
+          id="name"
+          name="name"
+          placeholder="Nhập tên"
+          required
+        />
+        <datalist id="names">
+          <option value="Vũ Hải Đăng"></option>
+          <option value="Đẹp Trai"></option>
+          <option value="Tốt Bụng"></option>
+          <option value="Hiền Lành"></option>
+          <option value="Tinh Tế"></option>
+        </datalist>
+
+        <br /><br />
+
+        <label for="password">
+          Mật khẩu:
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Nhập mật khẩu"
+          />
+        </label>
+
+        <br /><br />
+
+        <label for="checkbox">
+          <input type="checkbox" id="checkbox" name="checkbox" checked />
+          Đồng ý điều khoản
+          <br /><br />
+          <iframe
+            src="https://iav.vn/Upload/Bo%20dieu%20khoan%20tai%20san%20sau%20hieu%20dinh.pdf"
+            style="width: 350px; height: 250px"
+            frameborder="0"
+          >
+            <br /><br />
+          </iframe>
+        </label>
+      </form>
+      <br />
+      <br />
+      <button
+        type="button"
+        onclick="
+            const pwd = document.getElementById('password').value;
+            if(pwd !== '0') {
+              alert('Mật khẩu sai! Không thể hoàn thành.');
+            } else {
+              loadNew(); 
+              alert('Mời đoàn mình di chuyển sang trang tiếp theo.');
+              document.getElementById('myForm').submit();
+            }
+          "
+      >
+        Nộp
+      </button>
+    </div>
+    <script>
+      function loadNew() {
+        document.getElementById("content").innerHTML = `
+        <style>
+      body {
+        background-image: url("images.jpg");
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+      }
+     </style>
+     <form>
+       <p>Chọn lớp:</p>
+       <input type="radio" id="10" name="class">
+       <label for="10">10</label><br>
+
+       <input type="radio" id="11" name="class">
+       <label for="11">11</label><br>
+
+       <input type="radio" id="12" name="class">
+       <label for="12">12</label><br>
+
+    </form>
+    
+    <br/>
+
+    <form>
+       <p>Chọn giới tính:</p>
+       <input type="radio" id="male" name="gender" value="Nam">
+       <label for="male">Nam</label><br>
+
+       <input type="radio" id="female" name="gender" value="Nữ">
+       <label for="female">Nữ</label><br>
+
+       <input type="radio" id="other" name="gender" value="Khác">
+       <label for="other">Khác</label><br>
+
+    </form>
+
+
+    <br />
+
+    <label for="sothich">
+      Hãy nhập sở thích của bạn
+      <br>
+      <input type="text" id="sothich" name="sothich" />
+    </label>
+
+    <br /><br>
+    
+    Cảm nhận của bạn về Đăng
+    <div style="border: 2px black solid">
+      <form action=""></form>
+      <label for="camnhan1">
+        <input type="checkbox" id="camnhan1" /> Đẹp trai
+      </label>
+        <br />
+      <label for="camnhan2">
+        <input type="checkbox" id="camnhan2" /> Học giỏi
+      </label>
+        <br />
+      <label for="camnhan3">
+        <input type="checkbox" id="camnhan3" /> Chăm chỉ
+      </label>
+        <br />
+        <label for="camnhan4">
+        <input type="checkbox" id="camnhan4" disabled /> Xấu
+      </label>
+        <br />
+        <label for="camnhan5">
+        <input type="checkbox" id="camnhan5" disabled /> Ngu
+      </label>
+        <br />
+        <label for="camnhan6">
+        <input type="checkbox" id="camnhan6" disabled /> Lười
+      </label>
+        <br />
+      <label for="camnhan7">
+        <input type="checkbox" id="camnhan7" value="dif" disabled /> Khác <input type="text" placeholder="Viết các cảm nhận khác" readonly >
+      </label>
+      </form>
+    </div>
+
+    <br/><br/>
+
+    Giáng sinh này bạn muốn có quà không
+    <br/>
+    <input type="checkbox" id="showVideo" style="display: none" />
+    <label for="showVideo" clas="vid">Có</label> Không
+    <video id="myVideo" width="640" height="360" controls>
+    <source src="Download.mp4" type="video/mp4" />
+    </video>
+    `;
+      }
+    </script>
+  </body>
+</html>
